@@ -40,7 +40,7 @@ function App() {
             </button>
           ))}
         </nav>
-        <a className="top-cta" href="#registration">Registration info <span>↗</span></a>
+        <a className="top-cta" href="#login">Login / Sign Up <span>↗</span></a>
       </header>
 
       <section className="page-intro" id="top">
