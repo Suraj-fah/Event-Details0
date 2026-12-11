@@ -1,0 +1,183 @@
+import { useState } from 'react'
+import { GlobalBackground } from './GlobalEffects'
+
+type SectionId = 'overview' | 'prizes' | 'timeline' | 'venue' | 'guidelines'
+
+const navigation: { id: SectionId; label: string }[] = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'prizes', label: 'Prize Pool' },
+  { id: 'timeline', label: 'Schedule' },
+  { id: 'venue', label: 'Venue' },
+  { id: 'guidelines', label: 'Guidelines' },
+]
+
+function App() {
+  const [activeSection, setActiveSection] = useState<SectionId>('overview')
+
+  const goToSection = (id: SectionId) => {
+    setActiveSection(id)
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  return (
+    <main>
+      <GlobalBackground />
+
+      <header className="topbar">
+        <a className="brand" href="#top" aria-label="HACKUTSAV home">
+          <span className="brand-mark">H<span>+</span></span>
+          <span className="brand-name">HACKUTSAV<span>'27</span></span>
+        </a>
+        <nav className="desktop-nav" aria-label="Main navigation">
+          {navigation.map((item) => (
+            <button
+              className={activeSection === item.id ? 'nav-link active' : 'nav-link'}
+              key={item.id}
+              onClick={() => goToSection(item.id)}
+              type="button"
+            >
+              {item.label}
+            </button>
+          ))}
+        </nav>
+        <a className="top-cta" href="#registration">Registration info <span>↗</span></a>
+      </header>
+
+      <section className="page-intro" id="top">
+        <div className="page-breadcrumb"><span>PORTAL</span><b>/</b><span>EVENTS</span><b>/</b><strong>EVENT DETAILS</strong></div>
+        <div className="page-intro-main">
+          <div>
+            <span className="section-index">HACKUTSAV '27 / EVENT INFORMATION</span>
+            <h1>EVENT <em>DETAILS.</em></h1>
+            <p>Explore the essential information for HACKUTSAV '27 — key dates, programme, venue and participant guidelines.</p>
+          </div>
+          <div className="page-event-stamp"><span>THE NEXT ERA</span><strong>19<span> FEB</span></strong><small>2027 · IST</small></div>
+        </div>
+        <div className="page-intro-rule"><span>EVENT INTELLIGENCE / 001</span><span>ALL TIMES IN IST (UTC+05:30)</span></div>
+      </section>
+
+      <section className="section overview-section" id="overview">
+        <div className="section-heading">
+          <div><span className="section-index">01 / EVENT DATA</span><h2>THE EVENT<br /><em>AT A GLANCE.</em></h2></div>
+          <p className="section-intro">Everything you need to know before stepping into the HACKUTSAV experience.</p>
+        </div>
+        <div className="info-grid">
+          <article className="info-card feature-card">
+            <span className="card-number">01</span><span className="card-symbol">✳</span>
+            <p className="card-label">EVENT IDENTITY</p><h3>HACKUTSAV '27</h3>
+            <p>Next Era Hackathon — a collaborative event focused on ideas, technology, and building solutions.</p>
+            <span className="card-foot">THE NEXT ERA STARTS HERE</span>
+          </article>
+          <article className="info-card">
+            <span className="card-number">02</span><span className="card-symbol">⌁</span>
+            <p className="card-label">EVENT CATEGORY</p><h3>HACKATHON</h3>
+            <p>A team-based innovation event. Official challenge tracks and participation format will be announced by the organizers.</p>
+            <span className="card-foot">FORMAT DETAILS TO BE CONFIRMED</span>
+          </article>
+          <article className="info-card">
+            <span className="card-number">03</span><span className="card-symbol">◎</span>
+            <p className="card-label">ORGANIZER</p><h3>HACKUTSAV TEAM</h3>
+            <p>Organizer contact details and support channels will be published here once confirmed.</p>
+            <span className="card-foot">CONTACT DETAILS PENDING</span>
+          </article>
+        </div>
+      </section>
+
+      <section className="section overview-section" id="prizes">
+        <div className="section-heading">
+          <div><span className="section-index">PRIZE POOL / REWARDS</span><h2>BUILD BIG.<br /><em>WIN BIG.</em></h2></div>
+          <p className="section-intro">Compete at HACKUTSAV '27 for a share of the total prize pool of ₹50,000.</p>
+        </div>
+        <div className="info-grid">
+          <article className="info-card feature-card">
+            <span className="card-number">01</span><span className="card-symbol">✳</span>
+            <p className="card-label">FIRST PRIZE</p><h3>₹24,000</h3>
+            <p>Top prize awarded to the first-place team.</p>
+            <span className="card-foot">1ST PLACE</span>
+          </article>
+          <article className="info-card">
+            <span className="card-number">02</span><span className="card-symbol">✦</span>
+            <p className="card-label">SECOND PRIZE</p><h3>₹16,000</h3>
+            <p>Prize awarded to the second-place team.</p>
+            <span className="card-foot">2ND PLACE</span>
+          </article>
+          <article className="info-card">
+            <span className="card-number">03</span><span className="card-symbol">✧</span>
+            <p className="card-label">THIRD PRIZE</p><h3>₹10,000</h3>
+            <p>Prize awarded to the third-place team.</p>
+            <span className="card-foot">3RD PLACE</span>
+          </article>
+        </div>
+        <div className="duration-note"><span className="note-icon">₹</span><p><strong>TOTAL PRIZE POOL: ₹50,000.</strong> The first, second, and third prizes add up to the announced total prize pool.</p></div>
+      </section>
+
+      <section className="section registration-section" id="registration">
+        <div className="section-heading compact-heading">
+          <div><span className="section-index">02 / EVENT DURATION</span><h2>MARK YOUR<br /><em>CALENDAR.</em></h2></div>
+          <p className="section-intro">Key dates currently listed for HACKUTSAV '27. Please check official announcements for any updates.</p>
+        </div>
+        <div className="date-track">
+          <article className="date-item"><span className="date-dot" /><span className="date-status">REGISTRATION OPENS</span><strong>01 <small>JAN</small></strong><span className="date-year">2027</span></article>
+          <article className="date-item"><span className="date-dot" /><span className="date-status">REGISTRATION CLOSES</span><strong>14 <small>FEB</small></strong><span className="date-year">2027</span></article>
+          <article className="date-item highlight-date"><span className="date-dot" /><span className="date-status">HACKATHON DAY</span><strong>19 <small>FEB</small></strong><span className="date-year">2027</span></article>
+        </div>
+        <div className="duration-note"><span className="note-icon">!</span><p><strong>Event duration awaiting confirmation.</strong> The planning information currently contains both 24-hour and 45-hour references. The official duration will be displayed after organizer confirmation.</p></div>
+      </section>
+
+      <section className="section schedule-section" id="timeline">
+        <div className="section-heading">
+          <div><span className="section-index">03 / EVENT TIME TABLE</span><h2>THE RUN<br /><em>OF SHOW.</em></h2></div>
+          <p className="section-intro">A clear event timetable will help participants plan each stage. The official session timings have not yet been provided.</p>
+        </div>
+        <div className="schedule-panel">
+          <div className="schedule-top"><span>PROGRAMME / 19.02.2027</span><span className="pending-pill">OFFICIAL SCHEDULE PENDING</span></div>
+          <div className="schedule-empty">
+            <div className="schedule-icon">◷</div>
+            <h3>THE TIMETABLE IS IN DEVELOPMENT.</h3>
+            <p>Session names, start times, breaks, submission deadlines, and closing details will appear here after confirmation from the event organizers.</p>
+          </div>
+          <div className="schedule-bottom"><span>ALL TIMES WILL BE SHOWN IN IST (UTC+05:30)</span><span>STAY TUNED <b>↗</b></span></div>
+        </div>
+      </section>
+
+      <section className="section venue-section" id="venue">
+        <div className="section-heading">
+          <div><span className="section-index">04 / VENUE</span><h2>FIND YOUR<br /><em>WAY IN.</em></h2></div>
+          <p className="section-intro">HACKUTSAV '27 will be hosted at Sri Chandrasekharendra Saraswathi Viswa Mahavidyalaya in Enathur, Tamil Nadu.</p>
+        </div>
+        <div className="venue-panel">
+          <div className="venue-graphic">
+            <div className="venue-grid" />
+            <div className="pin">⌖</div>
+            <span>CAMPUS COORDINATES / 12.86083°N, 79.73361°E</span>
+          </div>
+          <div className="venue-copy">
+            <span className="card-label">CONFIRMED CAMPUS LOCATION</span>
+            <h3>SRI CHANDRASEKHARENDRA<br /><em>SARASWATHI VISWA MAHAVIDYALAYA.</em></h3>
+            <p><strong>Address:</strong> Sri Jayendra Saraswathi Street, Enathur, Tamil Nadu 631561, India.</p>
+            <p><strong>Coordinates:</strong> 12.86083° N, 79.73361° E (approximate campus location).</p>
+            <p>The campus location is provided. The exact building, room number, and on-campus directions will be added when confirmed by the organizers.</p>
+            <a className="pending-pill" href="https://www.google.com/maps?q=12.86083,79.73361" target="_blank" rel="noreferrer">OPEN CAMPUS MAP ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section className="section guidelines-section" id="guidelines">
+        <div className="section-heading compact-heading">
+          <div><span className="section-index">05 / DISCLAIMER</span><h2>KNOW BEFORE<br /><em>YOU BUILD.</em></h2></div>
+          <p className="section-intro">Important participation rules and registration conditions will be published here.</p>
+        </div>
+        <div className="guideline-row"><span>01</span><div><h3>PARTICIPATION RULES</h3><p>Official eligibility, team-size limits, and participation requirements are awaiting organizer confirmation.</p></div><b>↗</b></div>
+        <div className="guideline-row"><span>02</span><div><h3>REGISTRATION CONDITIONS</h3><p>Registration confirmation, required details, and any applicable conditions will be announced officially.</p></div><b>↗</b></div>
+        <div className="guideline-row"><span>03</span><div><h3>EVENT INSTRUCTIONS</h3><p>Rules for submissions, conduct, intellectual property, and participant responsibilities will be shared before the event.</p></div><b>↗</b></div>
+      </section>
+
+      <footer className="footer">
+        <div className="footer-top"><a className="brand" href="#top"><span className="brand-mark">H<span>+</span></span><span className="brand-name">HACKUTSAV<span>'27</span></span></a><p>IDEAS INTO IMPACT.<br />BUILD THE NEXT ERA.</p><button className="back-top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} type="button">BACK TO TOP ↑</button></div>
+        <div className="footer-bottom"><span>© 2027 HACKUTSAV. EVENT DETAILS.</span><span>DESIGNED FOR THE NEXT ERA <b>✳</b></span></div>
+      </footer>
+    </main>
+  )
+}
+
+export default App
