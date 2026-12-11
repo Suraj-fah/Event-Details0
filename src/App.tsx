@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { GlobalBackground } from './GlobalEffects'
 
-type SectionId = 'overview' | 'prizes' | 'timeline' | 'venue' | 'guidelines'
+type SectionId = 'overview' | 'prizes' | 'timeline' | 'themes' | 'venue' | 'guidelines'
 
 const navigation: { id: SectionId; label: string }[] = [
   { id: 'overview', label: 'Overview' },
   { id: 'prizes', label: 'Prize Pool' },
   { id: 'timeline', label: 'Schedule' },
+  { id: 'themes', label: 'Themes' },
   { id: 'venue', label: 'Venue' },
   { id: 'guidelines', label: 'Guidelines' },
 ]
@@ -139,9 +140,25 @@ function App() {
         </div>
       </section>
 
+      <section className="section themes-section" id="themes">
+        <div className="section-heading">
+          <div><span className="section-index">04 / CHALLENGE TRACKS</span><h2>CHOOSE YOUR<br /><em>FRONTIER.</em></h2></div>
+          <p className="section-intro">Explore the official HACKUTSAV '27 challenge themes and build a solution that creates meaningful impact.</p>
+        </div>
+        <div className="schedule-panel">
+          <div className="schedule-top"><span>THEMES / HACKUTSAV '27</span><span className="pending-pill">OFFICIAL THEMES PENDING</span></div>
+          <div className="schedule-empty">
+            <div className="schedule-icon">✳</div>
+            <h3>THE CHALLENGE THEMES ARE COMING SOON.</h3>
+            <p>Official theme names, descriptions, and problem statements will be added here after confirmation from the event organizers.</p>
+          </div>
+          <div className="schedule-bottom"><span>BUILD FOR REAL-WORLD IMPACT</span><span>STAY TUNED <b>↗</b></span></div>
+        </div>
+      </section>
+
       <section className="section venue-section" id="venue">
         <div className="section-heading">
-          <div><span className="section-index">04 / VENUE</span><h2>FIND YOUR<br /><em>WAY IN.</em></h2></div>
+          <div><span className="section-index">05 / VENUE</span><h2>FIND YOUR<br /><em>WAY IN.</em></h2></div>
           <p className="section-intro">HACKUTSAV '27 will be hosted at Sri Chandrasekharendra Saraswathi Viswa Mahavidyalaya in Enathur, Tamil Nadu.</p>
         </div>
         <div className="venue-panel">
@@ -163,7 +180,7 @@ function App() {
 
       <section className="section guidelines-section" id="guidelines">
         <div className="section-heading compact-heading">
-          <div><span className="section-index">05 / DISCLAIMER</span><h2>KNOW BEFORE<br /><em>YOU BUILD.</em></h2></div>
+          <div><span className="section-index">06 / DISCLAIMER</span><h2>KNOW BEFORE<br /><em>YOU BUILD.</em></h2></div>
           <p className="section-intro">Important participation rules and registration conditions will be published here.</p>
         </div>
         <div className="guideline-row"><span>01</span><div><h3>PARTICIPATION RULES</h3><p>Official eligibility, team-size limits, and participation requirements are awaiting organizer confirmation.</p></div><b>↗</b></div>
