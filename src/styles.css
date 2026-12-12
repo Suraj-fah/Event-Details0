@@ -754,3 +754,82 @@ main > .topbar {
   .event-tagline { margin: 10px 0 8px; font-size: 10px; }
   .event-tagline-top { margin: 10px 0 0; font-size: 11px; }
 }
+
+
+/* Event Details contact section, matching the Landing Page team layout. */
+.event-contact-card {
+  padding: 30px;
+  border: 1px solid rgba(216,210,197,.14);
+  background: linear-gradient(145deg,rgba(20,10,13,.82),rgba(8,7,8,.74));
+  clip-path: polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));
+}
+.event-contact-card > h3 {
+  margin: 10px 0 16px;
+  color: var(--silver-highlight);
+  font: 700 20px Orbitron,sans-serif;
+}
+.event-contact-intro {
+  margin: 0;
+  color: #aaa2a5;
+  font-size: 12px;
+  line-height: 1.9;
+}
+.event-contact-card .contact-group {
+  display: grid;
+  grid-template-columns: 132px minmax(0,1fr);
+  gap: 18px;
+  align-items: start;
+  margin-top: 14px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(216,210,197,.16);
+}
+.event-contact-card .contact-group-label {
+  padding-top: 4px;
+  color: #c58b68;
+  font: 700 10px/1.6 'Orbitron',sans-serif;
+  letter-spacing: 1.1px;
+}
+.event-contact-card .contact-group-people {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.event-contact-card .contact-person {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  padding: 0 0 10px;
+  border: 0;
+  border-bottom: 1px solid rgba(216,210,197,.09);
+  background: transparent;
+}
+.event-contact-card .contact-person:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.event-contact-card .contact-name {
+  color: var(--silver-highlight);
+  font: 600 14px/1.5 'DM Sans',sans-serif;
+}
+.event-contact-card .contact-person a {
+  color: var(--cream);
+  font-size: 12px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+.event-contact-card .contact-person a:hover { color: #c58b68; }
+.event-contact-card .contact-person a:focus-visible {
+  outline: 2px solid #c58b68;
+  outline-offset: 4px;
+}
+@media (max-width:650px) {
+  .event-contact-card { padding: 25px; }
+  .event-contact-card .contact-group {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 14px 0;
+  }
+}
