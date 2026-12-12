@@ -1,10 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { GlobalBackground } from './GlobalEffects'
 
-type SectionId = 'overview' | 'prizes' | 'timeline' | 'themes' | 'venue' | 'guidelines'
+type SectionId = 'prizes' | 'timeline' | 'themes' | 'venue' | 'guidelines'
 
 const navigation: { id: SectionId; label: string }[] = [
-  { id: 'overview', label: 'Overview' },
   { id: 'prizes', label: 'Prize Pool' },
   { id: 'timeline', label: 'Schedule' },
   { id: 'themes', label: 'Themes' },
@@ -13,7 +12,52 @@ const navigation: { id: SectionId; label: string }[] = [
 ]
 
 function App() {
-  const [activeSection, setActiveSection] = useState<SectionId>('overview')
+  const [activeSection, setActiveSection] = useState<SectionId>('prizes')
+  const navRef = useRef<HTMLElement | null>(null)
+  const indicatorRef = useRef<HTMLSpanElement | null>(null)
+
+  useEffect(() => {
+    const updateIndicator = () => {
+      const activeLink = navRef.current?.querySelector<HTMLButtonElement>('.nav-link.active')
+      const indicator = indicatorRef.current
+      if (!activeLink || !indicator) return
+      indicator.style.width = `${activeLink.offsetWidth}px`
+      indicator.style.transform = `translateX(${activeLink.offsetLeft}px)`
+    }
+
+    updateIndicator()
+    window.addEventListener('resize', updateIndicator)
+    return () => window.removeEventListener('resize', updateIndicator)
+  }, [activeSection])
+
+  useEffect(() => {
+    const updateActiveSection = () => {
+      const header = document.querySelector<HTMLElement>('.topbar')
+      const activationPoint = window.scrollY + (header?.offsetHeight ?? 0) + 12
+      let currentSection: SectionId = 'prizes'
+
+      for (const item of navigation) {
+        const section = document.getElementById(item.id)
+        if (section && section.getBoundingClientRect().top + window.scrollY <= activationPoint) {
+          currentSection = item.id
+        }
+      }
+
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8) {
+        currentSection = 'guidelines'
+      }
+
+      setActiveSection((previous) => previous === currentSection ? previous : currentSection)
+    }
+
+    updateActiveSection()
+    window.addEventListener('scroll', updateActiveSection, { passive: true })
+    window.addEventListener('resize', updateActiveSection)
+    return () => {
+      window.removeEventListener('scroll', updateActiveSection)
+      window.removeEventListener('resize', updateActiveSection)
+    }
+  }, [])
 
   const goToSection = (id: SectionId) => {
     setActiveSection(id)
@@ -29,7 +73,7 @@ function App() {
           <span className="brand-mark">H<span>+</span></span>
           <span className="brand-name">HACKUTSAV<span>'27</span></span>
         </a>
-        <nav className="desktop-nav" aria-label="Main navigation">
+        <nav className="desktop-nav" aria-label="Main navigation" ref={navRef}>
           {navigation.map((item) => (
             <button
               className={activeSection === item.id ? 'nav-link active' : 'nav-link'}
@@ -40,6 +84,7 @@ function App() {
               {item.label}
             </button>
           ))}
+          <span className="nav-indicator" ref={indicatorRef} aria-hidden="true" />
         </nav>
       </header>
 
