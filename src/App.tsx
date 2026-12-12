@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { GlobalBackground } from './GlobalEffects'
 
-type SectionId = 'overview' | 'prizes' | 'timeline' | 'themes' | 'venue' | 'guidelines'
+type SectionId = 'overview' | 'prizes' | 'timeline' | 'themes' | 'venue' | 'guidelines' | 'contact'
 
 const navigation: { id: SectionId; label: string }[] = [
   { id: 'prizes', label: 'Prize Pool' },
@@ -9,6 +9,7 @@ const navigation: { id: SectionId; label: string }[] = [
   { id: 'themes', label: 'Themes' },
   { id: 'venue', label: 'Venue' },
   { id: 'guidelines', label: 'Guidelines' },
+  { id: 'contact', label: 'Contact' },
 ]
 
 function App() {
@@ -45,7 +46,7 @@ function App() {
       }
 
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8) {
-        currentSection = 'guidelines'
+        currentSection = 'contact'
       }
 
       setActiveSection((previous) =>
@@ -289,6 +290,45 @@ function App() {
           <div className="guideline-row"><span>14</span><div><h3>EMERGENCY SITUATIONS</h3><p>During emergencies, follow the instructions of the organizers and college authorities.</p></div></div>
           <div className="guideline-row"><span>15</span><div><h3>CERTIFICATES</h3><p>Participation certificates will be distributed to all participants at the end of the event session.</p></div></div>
         </div>
+      </section>
+
+
+      <section className="section event-contact-section" id="contact">
+        <div className="section-heading compact-heading">
+          <div><span className="section-index">06 / EVENT SUPPORT</span><h2>REACH OUR<br /><em>TEAM.</em></h2></div>
+          <p className="section-intro">Have questions about HACKUTSAV '27? Contact the organising team using the details below.</p>
+        </div>
+        <article className="event-contact-card">
+          <span className="card-label">CONTACT US / EVENT TEAM</span>
+          <h3>REACH OUR TEAM.</h3>
+          <p className="event-contact-intro">Have questions about HACKUTSAV '27? Contact the organising team using the details below.</p>
+          <div className="contact-group">
+            <div className="contact-group-label">ARENA CAPTAIN</div>
+            <div className="contact-group-people">
+              <div className="contact-person">
+                <span className="contact-name">Ramesh Chandra</span>
+                <a href="tel:+919398660297">+91 93986 60297</a>
+              </div>
+            </div>
+          </div>
+          <div className="contact-group">
+            <div className="contact-group-label">CREW MASTERS</div>
+            <div className="contact-group-people">
+              <div className="contact-person">
+                <span className="contact-name">Karthikeya</span>
+                <a href="tel:+918919258592">+91 89192 58592</a>
+              </div>
+              <div className="contact-person">
+                <span className="contact-name">Shashank</span>
+                <a href="tel:+919347345275">+91 93473 45275</a>
+              </div>
+              <div className="contact-person">
+                <span className="contact-name">Abhiraj</span>
+                <a href="tel:+917799163097">+91 77991 63097</a>
+              </div>
+            </div>
+          </div>
+        </article>
       </section>
 
       <footer className="footer">
