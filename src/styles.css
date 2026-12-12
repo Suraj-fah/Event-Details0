@@ -596,3 +596,161 @@ main > .topbar {
 @media (prefers-reduced-motion: reduce) {
   .nav-indicator { transition: none; }
 }
+
+
+
+/* Landing Page visual features adapted for Event Details. */
+.calendar-register-action {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  position: relative !important;
+  z-index: 5 !important;
+  width: 100%;
+  margin: 30px auto 0 !important;
+  padding: 8px 0 0;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.calendar-register-action .top-cta {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px;
+  min-height: 48px;
+  padding: 14px 24px !important;
+  color: #ffffff !important;
+  background: #b5122a !important;
+  border: 1px solid #e11d38 !important;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.2px;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  box-shadow: 0 0 22px rgba(181, 18, 42, .28);
+}
+.calendar-register-action .top-cta span { color: #ffffff !important; margin-left: 2px !important; }
+.calendar-register-action .top-cta:hover { background: #e11d38 !important; }
+
+/* Campus photograph and split venue panel from the Landing Page. */
+.venue-photo { position: relative; min-height: 340px; background: #090809; }
+.venue-photo img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center; display: block;
+}
+.venue-photo-shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg,rgba(5,5,6,.04) 45%,rgba(5,5,6,.76) 100%),linear-gradient(90deg,rgba(5,5,6,.08),transparent 35%,rgba(5,5,6,.12));
+}
+.venue-photo > span {
+  z-index: 1; left: 18px; bottom: 17px; padding: 8px 10px; color: #f3efe8;
+  background: rgba(5,5,6,.72); border: 1px solid rgba(216,210,197,.2);
+}
+.venue-photo-panel {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  overflow: hidden; background: #090809;
+}
+.venue-photo-panel .venue-graphic.venue-photo {
+  position: relative; min-width: 0; min-height: 360px; background: #090809;
+}
+.venue-photo-panel .venue-photo img { object-fit: cover; object-position: left center; }
+.venue-photo-panel .venue-photo-shade {
+  background: linear-gradient(180deg,rgba(5,5,6,.02) 55%,rgba(5,5,6,.58) 100%);
+}
+.venue-photo-panel .venue-copy { position: relative; min-width: 0; z-index: 1; }
+@media (max-width: 650px) {
+  .venue-photo { min-height: 230px; }
+  .venue-photo-panel { grid-template-columns: 1fr; }
+  .venue-photo-panel .venue-graphic.venue-photo { min-height: 250px; }
+}
+
+/* 3D hover animation for Event Data and all nine Theme cards. */
+#overview .info-grid .info-card,
+.themes-grid .info-card {
+  transform: perspective(900px) translateY(0) rotateX(0) rotateY(0);
+  transform-style: preserve-3d;
+  transition: transform .38s cubic-bezier(.2,.75,.25,1), box-shadow .38s ease, border-color .38s ease, background .38s ease;
+  will-change: transform;
+}
+#overview .info-grid .info-card:hover,
+.themes-grid .info-card:hover {
+  transform: perspective(900px) translateY(-9px) rotateX(3deg) rotateY(-3deg);
+  border-color: rgba(225,29,56,.68);
+  box-shadow: 0 22px 42px rgba(0,0,0,.42), 0 0 24px rgba(181,18,42,.13), inset 0 1px 0 rgba(243,239,232,.12);
+}
+#overview .info-grid .info-card:focus-within,
+.themes-grid .info-card:focus-within {
+  transform: perspective(900px) translateY(-6px) rotateX(2deg);
+  border-color: rgba(225,29,56,.6);
+}
+#overview .info-grid .info-card > *,
+.themes-grid .info-card > * { transform: translateZ(12px); }
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  #overview .info-grid .info-card:hover,
+  .themes-grid .info-card:hover,
+  #overview .info-grid .info-card:focus-within,
+  .themes-grid .info-card:focus-within { transform: none; }
+}
+
+/* Prize cards use the same stepped podium heights as the Landing Page. */
+#prizes .info-grid { align-items: end; }
+#prizes .prize-card { display: flex; flex-direction: column; }
+#prizes .prize-card-first { min-height: 310px; }
+#prizes .prize-card-second { min-height: 275px; }
+#prizes .prize-card-third { min-height: 240px; }
+#prizes .prize-card h3 { margin-top: 10px; }
+@media (max-width: 650px) {
+  #prizes .info-grid { align-items: stretch; }
+  #prizes .prize-card-first,
+  #prizes .prize-card-second,
+  #prizes .prize-card-third { min-height: 225px; }
+}
+
+/* Organiser statement above the Event Details title. */
+.page-intro .organiser-intro {
+  max-width: 760px; margin: 0 0 18px; color: var(--cream);
+  font-size: 11px; line-height: 1.75; letter-spacing: .25px;
+}
+@media (max-width: 650px) {
+  .page-intro .organiser-intro { max-width: 100%; margin-bottom: 14px; font-size: 10px; }
+}
+
+/* 3D hover animation for participant guideline rows. */
+.guideline-list .guideline-row {
+  transform: perspective(900px) translateY(0) rotateX(0) rotateY(0);
+  transform-style: preserve-3d;
+  transition: transform .38s cubic-bezier(.2,.75,.25,1), box-shadow .38s ease, border-color .38s ease, background .38s ease;
+  will-change: transform;
+}
+.guideline-list .guideline-row:hover {
+  transform: perspective(900px) translateY(-6px) rotateX(2deg) rotateY(-1.5deg);
+  border-color: rgba(225,29,56,.68);
+  box-shadow: 0 18px 34px rgba(0,0,0,.38), 0 0 22px rgba(181,18,42,.12), inset 0 1px 0 rgba(243,239,232,.1);
+}
+.guideline-list .guideline-row > * { transform: translateZ(8px); }
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .guideline-list .guideline-row,
+  .guideline-list .guideline-row:hover { transform: none; transition: none; }
+}
+
+/* 24HRS / ₹24K tagline position and typography from the Landing Page. */
+.event-tagline {
+  display: flex; align-items: center; gap: 9px; margin: 13px 0 10px;
+  color: var(--silver-highlight);
+  font: 800 clamp(11px,1vw,14px)/1.4 'Orbitron',sans-serif;
+  letter-spacing: 2px; text-shadow: 0 0 14px rgba(225,29,56,.24);
+}
+.event-tagline span { color: var(--bright-crimson); }
+.event-tagline-top {
+  justify-content: flex-start; margin: 12px 0 0; padding: 0; border: 0;
+  font-size: clamp(13px,1.2vw,16px); letter-spacing: 2.5px;
+  text-shadow: 0 0 16px rgba(225,29,56,.42), 0 0 22px rgba(243,239,232,.16);
+}
+@media (max-width: 650px) {
+  .event-tagline { margin: 10px 0 8px; font-size: 10px; }
+  .event-tagline-top { margin: 10px 0 0; font-size: 11px; }
+}
