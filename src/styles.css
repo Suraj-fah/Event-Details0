@@ -546,3 +546,53 @@ main > :not(.global-background):not(.event-countdown) { position:relative; z-ind
   .countdown-units div { min-width: 39px !important; }
   .countdown-units strong { font-size: clamp(16px, 4.5vw, 21px) !important; }
 }
+
+
+/* Landing-page navigation treatment, adapted for the Event Details page. */
+main > .topbar {
+  position: sticky !important;
+  top: 0;
+  z-index: 60 !important;
+  background: rgba(5, 5, 6, .96);
+  border-bottom: 1px solid rgba(216, 210, 197, .2);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.desktop-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  height: 100%;
+}
+.nav-link {
+  position: relative;
+  color: #9c989b;
+  background: none;
+  border: 0;
+  font-size: 12px;
+  transition: color .12s ease;
+  padding: 10px 0;
+}
+.nav-link:hover,
+.nav-link.active { color: #fff; }
+.nav-indicator {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--bright-crimson);
+  box-shadow: 0 0 9px rgba(225, 29, 56, .65);
+  pointer-events: none;
+  transition: transform .22s ease, width .22s ease;
+}
+@media (max-width: 900px) {
+  .desktop-nav { gap: 17px; }
+}
+@media (max-width: 650px) {
+  .desktop-nav { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-indicator { transition: none; }
+}
