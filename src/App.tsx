@@ -13,7 +13,6 @@ const navigation: { id: SectionId; label: string }[] = [
 
 function App() {
   const [activeSection, setActiveSection] = useState<SectionId>('overview')
-  const [guidelinesComplete, setGuidelinesComplete] = useState(false)
   const navRef = useRef<HTMLElement | null>(null)
   const indicatorRef = useRef<HTMLSpanElement | null>(null)
 
@@ -44,12 +43,6 @@ function App() {
           currentSection = item.id
         }
       }
-
-      const guidelinesSection = document.getElementById('guidelines')
-      const hasCompletedGuidelines = guidelinesSection
-        ? guidelinesSection.getBoundingClientRect().bottom <= window.innerHeight + 8
-        : false
-      setGuidelinesComplete(hasCompletedGuidelines)
 
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8) {
         currentSection = 'guidelines'
